@@ -89,9 +89,11 @@ El servidor escucha en `127.0.0.1` de forma predeterminada y permite configurar 
 
 ## Desplegar en Render
 
-El archivo `render.yaml` configura un servicio Node.js con disco persistente en `/var/data`. Render puede crear el servicio desde **New > Blueprint** al conectar el repositorio. El plan `starter` se usa porque el disco persistente requiere un servicio de pago.
+El archivo `render.yaml` configura un servicio Node.js gratuito con datos temporales en `/tmp/geotecali`. Render puede crear el servicio desde **New > Blueprint** al conectar el repositorio. Si el servicio se creó manualmente, configura `DATA_DIRECTORY=/tmp/geotecali`.
 
-Al crear el Blueprint, define `GEOTECALI_USERNAME` y `GEOTECALI_PASSWORD` como variables secretas en Render. El nombre de usuario no puede contener `:` y la contraseña debe tener al menos 16 caracteres. El servidor rechaza el inicio en producción si faltan esas credenciales; el acceso se solicita mediante el diálogo de autenticación del navegador. La ruta `/health` queda disponible para las comprobaciones de Render y no devuelve datos de la aplicación.
+Al crear el Blueprint, define `GEOTECALI_USERNAME` y `GEOTECALI_PASSWORD` como variables secretas en Render. El nombre de usuario no puede contener `:`. Usa una contraseña larga, única y que no hayas compartido: una contraseña corta o conocida facilita el acceso no autorizado a los datos. El servidor rechaza el inicio en producción si faltan esas credenciales; el acceso se solicita mediante el diálogo de autenticación del navegador. La ruta `/health` queda disponible para las comprobaciones de Render y no devuelve datos de la aplicación.
 
-Los archivos de `data/`, las fotografías y los CSV locales se excluyen del repositorio para no publicar los registros existentes. Por ello, la instancia nueva inicia sin esos datos; una vez verificado el acceso, importa únicamente información autorizada. El disco conserva los cambios y fotografías entre despliegues, pero conviene mantener respaldos. La autenticación básica usa una credencial compartida, no cuentas individuales.
+Los archivos de `data/`, las fotografías y los CSV locales se excluyen del repositorio. La carpeta `locality-seed/` contiene únicamente una copia inicial de localidades, colores y etiquetas; estos archivos serán visibles para quien tenga acceso al repositorio. La aplicación los usa cuando no existe una versión guardada en el directorio de datos. No incluye puestos ni incidentes.
+
+**En el plan gratuito los cambios y fotografías no son persistentes**: al reiniciar o desplegar de nuevo se pueden perder, y las localidades vuelven a la copia inicial. Para conservar cambios posteriores se necesita almacenamiento persistente externo. La autenticación básica usa una credencial compartida, no cuentas individuales.
 "# Geotecali" 

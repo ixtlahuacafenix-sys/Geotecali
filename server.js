@@ -16,6 +16,7 @@ const LOCALITY_DELETIONS_FILE = path.join(DATA_DIRECTORY, "locality-deletions.js
 const LOCALITY_COLORS_FILE = path.join(DATA_DIRECTORY, "locality-colors.json");
 const LOCALITY_LABELS_FILE = path.join(DATA_DIRECTORY, "locality-labels.json");
 const CUSTOM_LOCALITIES_FILE = path.join(DATA_DIRECTORY, "custom-localities.json");
+const LOCALITY_SEED_DIRECTORY = process.env.LOCALITY_SEED_DIRECTORY || path.join(__dirname, "locality-seed");
 const PHOTO_DIRECTORY = path.join(DATA_DIRECTORY, "photos");
 const PUBLIC_DIRECTORY = path.join(__dirname, "public");
 const AUTH_USERNAME = process.env.GEOTECALI_USERNAME || "";
@@ -37,11 +38,6 @@ if ((process.env.RENDER === "true" || process.env.NODE_ENV === "production") && 
   console.error("GEOTECALI_USERNAME y GEOTECALI_PASSWORD son obligatorios en producción.");
   process.exit(1);
 }
-if (AUTH_ENABLED && AUTH_PASSWORD.length < 16) {
-  console.error("GEOTECALI_PASSWORD debe tener al menos 16 caracteres.");
-  process.exit(1);
-}
-
 const expectedUsernameHash = createHash("sha256").update(AUTH_USERNAME).digest();
 const expectedPasswordHash = createHash("sha256").update(AUTH_PASSWORD).digest();
 const PHOTO_TYPES = {
@@ -79,6 +75,15 @@ let localityLabelsWriteQueue = Promise.resolve();
 let customLocalitiesWriteQueue = Promise.resolve();
 let localitiesCache = null;
 let roadsCache = null;
+
+async function readLocalityFile(file) {
+  try {
+    return await fs.readFile(file, "utf8");
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return fs.readFile(path.join(LOCALITY_SEED_DIRECTORY, path.basename(file)), "utf8");
+  }
+}
 
 async function readPoints() {
   try {
@@ -396,7 +401,7 @@ function validateLocalityGeometry(value) {
 async function readLocalityEdits() {
   let contents;
   try {
-    contents = await fs.readFile(LOCALITY_EDITS_FILE, "utf8");
+    contents = await readLocalityFile(LOCALITY_EDITS_FILE);
   } catch (error) {
     if (error.code === "ENOENT") return {};
     throw error;
@@ -443,7 +448,7 @@ function updateLocalityEdits(code, geometry) {
 async function readLocalityDeletions() {
   let contents;
   try {
-    contents = await fs.readFile(LOCALITY_DELETIONS_FILE, "utf8");
+    contents = await readLocalityFile(LOCALITY_DELETIONS_FILE);
   } catch (error) {
     if (error.code === "ENOENT") return [];
     throw error;
@@ -501,7 +506,7 @@ function validateLocalityColors(value) {
 async function readLocalityColors() {
   let contents;
   try {
-    contents = await fs.readFile(LOCALITY_COLORS_FILE, "utf8");
+    contents = await readLocalityFile(LOCALITY_COLORS_FILE);
   } catch (error) {
     if (error.code === "ENOENT") return {};
     throw error;
@@ -570,7 +575,7 @@ function validateLocalityLabel(value) {
 async function readLocalityLabels() {
   let contents;
   try {
-    contents = await fs.readFile(LOCALITY_LABELS_FILE, "utf8");
+    contents = await readLocalityFile(LOCALITY_LABELS_FILE);
   } catch (error) {
     if (error.code === "ENOENT") return {};
     throw error;
@@ -656,7 +661,7 @@ function customLocalityFeature(locality) {
 async function readCustomLocalities() {
   let contents;
   try {
-    contents = await fs.readFile(CUSTOM_LOCALITIES_FILE, "utf8");
+    contents = await readLocalityFile(CUSTOM_LOCALITIES_FILE);
   } catch (error) {
     if (error.code === "ENOENT") return [];
     throw error;

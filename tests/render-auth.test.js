@@ -24,7 +24,7 @@ test("production access requires credentials except for the health check", async
   const dataDirectory = await fs.mkdtemp(path.join(os.tmpdir(), "geotecali-render-"));
   const port = await unusedPort();
   const username = "render-test";
-  const password = "test-password-with-20-chars";
+  const password = "test123";
   const server = spawn(process.execPath, [path.join(__dirname, "..", "server.js")], {
     env: Object.assign({}, process.env, {
       HOST: "127.0.0.1",

@@ -1,0 +1,122 @@
+{
+  "150420002": {
+    "name": "La Concepción de los Baños",
+    "position": {
+      "lat": 19.6845359409853,
+      "lng": -99.86091613769533
+    },
+    "rotation": 0
+  },
+  "150420003": {
+    "name": "La Concepción Enyege",
+    "position": {
+      "lat": 19.568686429918248,
+      "lng": -99.83654022216798
+    },
+    "rotation": 0
+  },
+  "150420007": {
+    "name": "Guadalupe Cachi",
+    "position": {
+      "lat": 19.601517588296687,
+      "lng": -99.8240089416504
+    },
+    "rotation": 0
+  },
+  "150420014": {
+    "name": "San Antonio Bonixi",
+    "position": {
+      "lat": 19.49871597829042,
+      "lng": -99.72144126892091
+    },
+    "rotation": 0
+  },
+  "150420017": {
+    "name": "San Cristóbal de los Baños",
+    "position": {
+      "lat": 19.716293034777312,
+      "lng": -99.87112998962404
+    },
+    "rotation": 0
+  },
+  "150420018": {
+    "name": "San Francisco de Guzmán",
+    "position": {
+      "lat": 19.615222211230066,
+      "lng": -99.77937698364259
+    },
+    "rotation": -22
+  },
+  "150420022": {
+    "name": "San Jerónimo Ixtapantongo",
+    "position": {
+      "lat": 19.535039684592522,
+      "lng": -99.75706100463869
+    },
+    "rotation": 0
+  },
+  "150420031": {
+    "name": "Santa Ana Ixtlahuaca",
+    "position": {
+      "lat": 19.58706481731969,
+      "lng": -99.89120946800935
+    },
+    "rotation": 0
+  },
+  "150420032": {
+    "name": "Santa Ana la Ladera",
+    "position": {
+      "lat": 19.607177456131588,
+      "lng": -99.86786842346191
+    },
+    "rotation": 0
+  },
+  "150420034": {
+    "name": "Emiliano Zapata (Santo Domingo)",
+    "position": {
+      "lat": 19.576045719744222,
+      "lng": -99.80340957641603
+    },
+    "rotation": 0
+  },
+  "150420041": {
+    "name": "San Francisco del Río",
+    "position": {
+      "lat": 19.6926980349502,
+      "lng": -99.89537715911865
+    },
+    "rotation": 0
+  },
+  "150420042": {
+    "name": "San José del Río",
+    "position": {
+      "lat": 19.631431776191963,
+      "lng": -99.81937408447266
+    },
+    "rotation": 0
+  },
+  "150420056": {
+    "name": "Santa María de Guadalupe",
+    "position": {
+      "lat": 19.635015520547768,
+      "lng": -99.71102234526371
+    },
+    "rotation": -18.508105141105716
+  },
+  "150420079": {
+    "name": "Colonia Luis Donaldo Colosio",
+    "position": {
+      "lat": 19.60030473356861,
+      "lng": -99.73225593566896
+    },
+    "rotation": -76.32143135212596
+  },
+  "custom-20934be9-64e1-4e55-8c76-7827f18c11a6": {
+    "name": "La Estacion del Ferrocarril",
+    "position": {
+      "lat": 19.555422685560746,
+      "lng": -99.80332374572754
+    },
+    "rotation": 0
+  }
+}
