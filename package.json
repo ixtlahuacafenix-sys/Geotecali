@@ -1,0 +1,22 @@
+{
+  "name": "geotecali",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma local para consultar y administrar puestos policiales de Ixtlahuaca de Rayón, Estado de México",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@geoman-io/leaflet-geoman-free": "^2.20.6",
+    "canvas": "^3.2.3",
+    "chart.js": "^4.6.2",
+    "html-to-image": "^1.11.13",
+    "leaflet.heat": "^0.2.0",
+    "pdfkit": "^0.21.0"
+  }
+}

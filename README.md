@@ -85,5 +85,13 @@ id,nombre,lat,lng,estatus,referencia
 puesto-01,Puesto Centro,19.569936,-99.7690603,operativo,Coordenada de ejemplo
 ```
 
-El servidor escucha en `127.0.0.1` de forma predeterminada y permite configurar `HOST` y `PORT` mediante variables de entorno. Los datos se comparten entre los navegadores que se conecten a ese servidor. Esta versión no incluye cuentas ni autenticación: no la expongas a una red pública y agrega controles de acceso antes de usarla en varios equipos o con ubicaciones reales. Las coordenadas solo deben compartirse con personal autorizado.
+El servidor escucha en `127.0.0.1` de forma predeterminada y permite configurar `HOST` y `PORT` mediante variables de entorno. En uso local no requiere autenticación. Para producción exige credenciales cuando se inicia con `NODE_ENV=production` o en Render; no la expongas sin configurar ambas variables. La autenticación es compartida y no reemplaza cuentas individuales ni controles de acceso por usuario. Las coordenadas solo deben compartirse con personal autorizado.
+
+## Desplegar en Render
+
+El archivo `render.yaml` configura un servicio Node.js con disco persistente en `/var/data`. Render puede crear el servicio desde **New > Blueprint** al conectar el repositorio. El plan `starter` se usa porque el disco persistente requiere un servicio de pago.
+
+Al crear el Blueprint, define `GEOTECALI_USERNAME` y `GEOTECALI_PASSWORD` como variables secretas en Render. El nombre de usuario no puede contener `:` y la contraseña debe tener al menos 16 caracteres. El servidor rechaza el inicio en producción si faltan esas credenciales; el acceso se solicita mediante el diálogo de autenticación del navegador. La ruta `/health` queda disponible para las comprobaciones de Render y no devuelve datos de la aplicación.
+
+Los archivos de `data/`, las fotografías y los CSV locales se excluyen del repositorio para no publicar los registros existentes. Por ello, la instancia nueva inicia sin esos datos; una vez verificado el acceso, importa únicamente información autorizada. El disco conserva los cambios y fotografías entre despliegues, pero conviene mantener respaldos. La autenticación básica usa una credencial compartida, no cuentas individuales.
 "# Geotecali" 

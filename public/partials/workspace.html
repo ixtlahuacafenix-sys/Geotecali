@@ -1,0 +1,177 @@
+<main class="workspace">
+  <aside class="sidebar" id="directory-sidebar" aria-label="Directorio de puestos">
+    <section class="sidebar-heading">
+      <p class="eyebrow">CONTROL OPERATIVO · IXTLAHUACA</p>
+      <h1>Puestos policiales</h1>
+      <p class="subheading">Consulta y administra la ubicación de cada puesto.</p>
+    </section>
+
+    <section class="summary-card" aria-label="Resumen de puestos">
+      <div class="summary-icon" aria-hidden="true">⌖</div>
+      <div><span class="summary-label">PUESTOS REGISTRADOS</span><strong id="total-count">0</strong></div>
+      <span class="summary-status"><span class="status-dot"></span><span id="active-count">0</span> operativos</span>
+    </section>
+
+    <div class="list-tools">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Buscar puesto..." autocomplete="off">
+      </label>
+      <label class="filter-label" for="status-filter">ESTATUS</label>
+      <select id="status-filter">
+        <option value="all">Todos los estatus</option>
+        <option value="active">Operativo</option>
+        <option value="maintenance">En mantenimiento</option>
+        <option value="inactive">Fuera de servicio</option>
+      </select>
+    </div>
+
+    <div class="list-heading">
+      <span>Puestos en el municipio</span>
+      <span id="visible-count">0</span>
+    </div>
+    <div id="point-list" class="point-list" aria-live="polite"></div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <div class="sidebar-footer">
+      <button class="text-button" id="import-button" type="button">↑ Importar CSV</button>
+      <button class="text-button" id="export-button" type="button">↓ Exportar CSV</button>
+      <input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+    </div>
+  </aside>
+
+  <section class="map-region" aria-label="Mapa de puestos policiales">
+    <div id="map" role="application" aria-label="Mapa interactivo de Ixtlahuaca de Rayón, Estado de México"></div>
+    <div class="map-badge"><span class="map-badge-dot"></span><span id="map-count">0 puestos visibles</span></div>
+    <section class="map-layer-control" aria-label="Capas del mapa">
+      <button class="map-menu-toggle" id="map-menu-toggle" type="button" aria-controls="map-layer-content"
+        aria-expanded="false">
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Control del mapa</span>
+      </button>
+      <div id="map-layer-content" class="map-layer-content">
+        <div class="map-tabs" role="tablist" aria-label="Opciones del mapa">
+          <button id="map-tab-localities" type="button" role="tab" aria-selected="true" aria-controls="map-panel-localities">Capas</button>
+          <button id="map-tab-polygons" type="button" role="tab" aria-selected="false" aria-controls="map-panel-polygons" tabindex="-1">Polígonos</button>
+          <button id="map-tab-files" type="button" role="tab" aria-selected="false" aria-controls="map-panel-files" tabindex="-1">Archivos</button>
+        </div>
+        <div id="map-panel-localities" class="map-tab-panel" role="tabpanel" aria-labelledby="map-tab-localities" tabindex="0">
+          <section class="map-control-section" aria-labelledby="map-points-heading">
+            <h2 id="map-points-heading">Puestos</h2>
+            <label for="points-toggle"><input id="points-toggle" type="checkbox" checked> Mostrar tecalis en el mapa</label>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-localities-heading">
+            <h2 id="map-localities-heading">Localidades</h2>
+            <label for="localities-toggle"><input id="localities-toggle" type="checkbox" disabled> Mostrar localidades INEGI</label>
+            <p id="localities-status" aria-live="polite">Cargando localidades de INEGI...</p>
+            <label for="locality-labels-toggle"><input id="locality-labels-toggle" type="checkbox" checked> Mostrar nombres</label>
+            <label class="map-range-label" for="locality-label-size">Tamaño máximo de letra <output id="locality-label-size-value" for="locality-label-size">8 px</output></label>
+            <input id="locality-label-size" type="range" min="6" max="24" step="1" value="8">
+            <p>Los nombres automáticos se ajustan al espacio disponible en su polígono.</p>
+            <button id="fit-localities" type="button" disabled>Ver municipio completo</button>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-roads-heading">
+            <h2 id="map-roads-heading">Vialidades</h2>
+            <label for="roads-toggle"><input id="roads-toggle" type="checkbox" disabled> Mostrar calles del municipio</label>
+            <p id="roads-status" aria-live="polite">Activa para mostrar las calles; toca una para ver su nombre.</p>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-incidents-heading">
+            <h2 id="map-incidents-heading">Incidentes</h2>
+            <button id="import-incidents-button" type="button" style="width: 100%; margin-bottom: 1rem;">↑ Importar CSV</button>
+            <label for="heatmap-toggle"><input id="heatmap-toggle" type="checkbox" disabled> Mostrar mapa de calor</label>
+            <p id="incidents-status" aria-live="polite">No hay incidentes cargados.</p>
+            <div id="heatmap-controls" class="heatmap-controls" hidden>
+              <label for="incident-type-filter">Tipo de incidente
+                <select id="incident-type-filter"><option value="">Todos los tipos</option></select>
+              </label>
+              <div class="heatmap-date-filters">
+                <label for="incident-date-from">Desde<input id="incident-date-from" type="date"></label>
+                <label for="incident-date-to">Hasta<input id="incident-date-to" type="date"></label>
+              </div>
+              <label for="heatmap-radius">Radio del calor <output id="heatmap-radius-value" for="heatmap-radius">32 px</output></label>
+              <input id="heatmap-radius" type="range" min="8" max="50" step="1" value="32">
+              <label for="heatmap-intensity">Intensidad <output id="heatmap-intensity-value" for="heatmap-intensity">200%</output></label>
+              <input id="heatmap-intensity" type="range" min="0.25" max="50" step="0.25" value="2">
+              <div class="heatmap-legend" role="img" aria-label="Leyenda: azul indica menor concentración y rojo mayor concentración">
+                <div class="heatmap-legend-gradient"></div>
+                <div><span>Menor concentración</span><span>Mayor concentración</span></div>
+              </div>
+              <p id="heatmap-filter-status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+        <div id="map-panel-polygons" class="map-tab-panel" role="tabpanel" aria-labelledby="map-tab-polygons" tabindex="0" hidden>
+          <p id="locality-edit-status" class="map-selection-status" aria-live="polite">Selecciona una localidad para editar su polígono.</p>
+          <section class="map-control-section" aria-labelledby="map-boundary-heading">
+            <h2 id="map-boundary-heading">Límites de la localidad</h2>
+            <div class="locality-edit-actions">
+              <button id="edit-locality" type="button" disabled>Editar polígono</button>
+              <button id="save-locality" type="button" disabled>Guardar cambios</button>
+              <button id="cancel-locality-edit" type="button" disabled>Cancelar edición</button>
+              <button id="restore-locality" type="button" disabled>Restaurar original</button>
+              <button id="delete-locality" type="button" disabled>Eliminar polígono</button>
+            </div>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-label-heading">
+            <h2 id="map-label-heading">Nombre y posición</h2>
+            <label class="locality-name-label" for="locality-label-name">Texto de la etiqueta</label>
+            <textarea id="locality-label-name" maxlength="100" rows="3" disabled></textarea>
+            <button id="edit-locality-label" type="button" disabled>Acomodar etiqueta</button>
+            <div class="locality-edit-actions">
+              <button id="save-locality-label" type="button" disabled hidden>Guardar etiqueta</button>
+              <button id="cancel-locality-label" type="button" disabled hidden>Cancelar</button>
+            </div>
+            <p>Arrastra el nombre para moverlo y el círculo para girarlo. Usa Enter para separar palabras en líneas y guarda los cambios.</p>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-colors-heading">
+            <h2 id="map-colors-heading">Colores</h2>
+            <div class="locality-color-tools" aria-label="Colores del polígono seleccionado">
+              <label for="locality-fill-color">Relleno<input id="locality-fill-color" type="color" value="#f2c879" disabled></label>
+              <label for="locality-stroke-color">Contorno<input id="locality-stroke-color" type="color" value="#20252b" disabled></label>
+            </div>
+            <button id="reset-locality-colors" class="locality-color-reset" type="button" disabled>Restaurar colores predeterminados</button>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-new-locality-heading">
+            <h2 id="map-new-locality-heading">Nueva colonia</h2>
+            <label class="locality-name-label" for="new-locality-name">Nombre de la colonia</label>
+            <input id="new-locality-name" type="text" maxlength="100" placeholder="Ej. Colonia nueva" autocomplete="off">
+            <button id="draw-locality" type="button" disabled>Dibujar polígono</button>
+            <div class="locality-edit-actions">
+              <button id="save-new-locality" type="button" disabled hidden>Guardar colonia</button>
+              <button id="cancel-new-locality" type="button" disabled hidden>Cancelar dibujo</button>
+            </div>
+          </section>
+        </div>
+        <div id="map-panel-files" class="map-tab-panel" role="tabpanel" aria-labelledby="map-tab-files" tabindex="0" hidden>
+          <section class="map-control-section" aria-labelledby="map-points-files-heading">
+            <h2 id="map-points-files-heading">Puestos</h2>
+            <p>Importa o exporta los puestos en formato CSV compatible con Excel.</p>
+            <button id="map-import-points" type="button">Importar puestos CSV</button>
+            <button id="map-export-points" type="button">Exportar puestos CSV</button>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-incident-files-heading">
+            <h2 id="map-incident-files-heading">Incidentes</h2>
+            <p>Genera informes profesionales sobre los incidentes registrados.</p>
+            <button id="generate-report-button" type="button">📋 Generar Informe PRO</button>
+            <p style="font-size: 0.85em; color: #666; margin-top: 0.5rem;">Importa CSV: lat,lng,fecha,tipo. Fechas: AAAA-MM-DD o DD/MM/AAAA.</p>
+          </section>
+          <section class="map-control-section" aria-labelledby="map-image-heading">
+            <h2 id="map-image-heading">Imagen del mapa</h2>
+            <button id="export-map-image" type="button" disabled>Exportar mapa como PNG</button>
+          </section>
+        </div>
+      </div>
+    </section>
+    <div class="map-hint">Selecciona un puesto o activa Agregar puesto para marcar su ubicación</div>
+    <div id="map-error" class="map-error" role="alert" hidden>
+      No se pudo cargar el mapa. Revisa tu conexión a internet e inténtalo de nuevo.
+    </div>
+  </section>
+</main>
+<dialog id="map-export-dialog" aria-labelledby="map-export-title" aria-describedby="map-export-status">
+  <h2 id="map-export-title">Creando imagen del mapa</h2>
+  <p id="map-export-status" aria-live="polite">Preparando la exportación...</p>
+  <progress id="map-export-progress" max="100" value="0" aria-label="Progreso estimado de exportación"></progress>
+  <output id="map-export-progress-value" for="map-export-progress">0%</output>
+  <p class="map-export-note">El avance es estimado; llegará al 100% cuando el PNG esté listo para descargarse.</p>
+</dialog>

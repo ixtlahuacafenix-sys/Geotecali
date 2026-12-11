@@ -1,0 +1,215 @@
+<dialog id="point-dialog" aria-labelledby="dialog-title">
+  <form id="point-form" method="dialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">DIRECTORIO MUNICIPAL</p><h2 id="dialog-title">Agregar puesto</h2></div>
+      <button class="close-button" id="close-dialog" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <label for="point-name">Nombre del puesto <span>*</span></label>
+    <input id="point-name" name="name" required maxlength="100" placeholder="Ej. Puesto Centro">
+    <label for="point-reference">Referencia o dirección</label>
+    <input id="point-reference" name="reference" maxlength="160" placeholder="Colonia, calle o referencia">
+    <div class="coordinate-heading">
+      <span>Coordenadas <span>*</span></span>
+      <button class="text-button" id="pick-location-button" type="button">Elegir en el mapa</button>
+    </div>
+    <div class="coordinate-fields">
+      <label>Latitud<input id="point-lat" name="lat" type="number" step="any" min="-90" max="90" required placeholder="19.5699"></label>
+      <label>Longitud<input id="point-lng" name="lng" type="number" step="any" min="-180" max="180" required placeholder="-99.7691"></label>
+    </div>
+    <label for="point-status">Estatus</label>
+    <select id="point-status" name="status">
+      <option value="active">Operativo</option>
+      <option value="maintenance">En mantenimiento</option>
+      <option value="inactive">Fuera de servicio</option>
+    </select>
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-dialog" type="button">Cancelar</button>
+      <button class="button button-primary" type="submit">Guardar puesto</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="details-dialog" aria-labelledby="details-title">
+  <section class="details-panel">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">FICHA OPERATIVA</p><h2 id="details-title">Puesto</h2><p id="details-subtitle" class="details-subtitle"></p></div>
+      <button class="close-button" id="close-details" type="button" aria-label="Cerrar">×</button>
+    </div>
+    <div id="details-view">
+      <section class="details-section" aria-labelledby="photos-view-heading">
+        <div class="section-heading">
+          <div><h3 id="photos-view-heading">Galería</h3><p>Fotografías registradas para este puesto</p></div>
+          <span id="photos-view-count" class="section-count"></span>
+        </div>
+        <div id="photo-view-list" class="photo-list photo-view-list"></div>
+      </section>
+      <section class="details-section inventory-section" aria-labelledby="inventory-view-heading">
+        <div class="section-heading">
+          <div><h3 id="inventory-view-heading">Inventario asignado</h3><p>Equipo y recursos registrados en el puesto</p></div>
+          <span id="inventory-view-count" class="section-count"></span>
+        </div>
+        <div id="inventory-view-list" class="inventory-view-list"></div>
+      </section>
+      <section class="details-location">
+        <span class="details-location-label">REFERENCIA</span>
+        <span id="details-reference"></span>
+        <span class="details-location-divider"></span>
+        <span class="details-location-label">COORDENADAS</span>
+        <span id="details-coordinates"></span>
+      </section>
+    </div>
+    <div id="details-edit" hidden>
+      <section class="details-section" aria-labelledby="photos-heading">
+        <div class="section-heading">
+          <div><h3 id="photos-heading">Administrar fotografías</h3><p>JPG, PNG o WebP · máximo 5 MB por foto</p></div>
+          <label class="button button-secondary photo-upload-button" for="photo-input">＋ Agregar fotos</label>
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        </div>
+        <div id="photo-list" class="photo-list"></div>
+      </section>
+      <section class="details-section inventory-section" aria-labelledby="inventory-heading">
+        <div class="section-heading">
+          <div><h3 id="inventory-heading">Editar inventario</h3><p>Al cargar una foto nueva, se guardan primero los cambios del inventario para asociarla.</p></div>
+          <button class="button button-secondary" id="add-inventory-item" type="button">＋ Agregar artículo</button>
+        </div>
+        <div id="inventory-list" class="inventory-list"></div>
+      </section>
+    </div>
+    <p class="form-error" id="details-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button class="button button-danger" id="delete-point" type="button">Eliminar puesto</button>
+      <button class="button button-secondary" id="edit-details" type="button">Editar ficha</button>
+      <button class="button button-secondary" id="cancel-details" type="button" hidden>Cancelar edición</button>
+      <button class="button button-primary" id="save-details" type="button" hidden>Guardar cambios</button>
+    </div>
+  </section>
+</dialog>
+
+<dialog id="incidents-import-dialog" aria-labelledby="incidents-import-title">
+  <form id="incidents-import-form" method="dialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">CONTROL OPERATIVO</p><h2 id="incidents-import-title">Importar incidentes desde CSV</h2></div>
+      <button class="close-button" id="close-incidents-dialog" type="button" aria-label="Cerrar">×</button>
+    </div>
+    
+    <div class="import-info">
+      <p><strong>Formato esperado del CSV:</strong></p>
+      <p style="font-family: monospace; font-size: 0.9em; background: #f5f5f5; padding: 0.75rem; border-radius: 4px; overflow-x: auto;">
+        lat,lng,date,type<br>
+        19.577611,-99.759917,2026-11-03,Robo de autos<br>
+        19.574472,-99.770444,2026-11-08,Robo a casa habitación
+      </p>
+      <ul style="font-size: 0.9em; color: #666; margin: 1rem 0;">
+        <li><strong>lat:</strong> Latitud (número)</li>
+        <li><strong>lng:</strong> Longitud (número)</li>
+        <li><strong>date:</strong> Fecha (formato YYYY-MM-DD)</li>
+        <li><strong>type:</strong> Tipo de incidente (texto)</li>
+      </ul>
+    </div>
+    
+    <label for="incidents-csv-input" class="file-upload-label">
+      <span class="file-upload-icon">📁</span>
+      <span class="file-upload-text">Selecciona un archivo CSV</span>
+      <input id="incidents-csv-input" type="file" accept=".csv,text/csv" required hidden>
+    </label>
+    
+    <div id="import-preview" hidden>
+      <h3>Vista previa (primeras 5 filas)</h3>
+      <div id="preview-content" style="max-height: 300px; overflow-y: auto;"></div>
+    </div>
+    
+    <p class="form-error" id="incidents-import-error" role="alert" hidden></p>
+    
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-incidents-dialog" type="button">Cancelar</button>
+      <button class="button button-primary" id="confirm-import-button" type="button" disabled>Importar incidentes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <form id="report-form" method="dialog">
+    <div class="dialog-heading">
+      <div><p class="eyebrow">REPORTES</p><h2 id="report-title">Generar Informe Profesional</h2></div>
+      <button class="close-button" id="close-report-dialog" type="button" aria-label="Cerrar">×</button>
+    </div>
+    
+    <div class="report-info">
+      <p><strong>Selecciona qué secciones incluir en el informe:</strong></p>
+      <p>El informe incluirá una captura de la vista actual del mapa. Antes de abrir esta ventana, ajusta el zoom y arrastra el mapa para encuadrar el área que deseas mostrar.</p>
+    </div>
+
+    <label class="checkbox-label">
+      <input id="report-include-points" type="checkbox" checked>
+      Mostrar puestos/tecalis en el mapa y el listado
+    </label>
+    
+    <div class="report-sections">
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="encabezado" checked> Encabezado con logo y título
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="resumenEjecutivo" checked> Resumen ejecutivo
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="estadisticasIncidentes" checked> Estadísticas de incidentes
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="graficosFechas" checked> Gráficos por fecha
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="graficosDestino" checked> Gráficos por tipo
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="analisisLocalidades" checked> Análisis de localidades
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="detalleIncidentes" checked> Detalle de incidentes por localidad
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="puestosPoliciables" checked> Lista de puestos
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="mapaGeografico" checked> Mapa de distribución geográfica
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="analisisZonas" checked> Análisis de zonas
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="recomendaciones" checked> Recomendaciones
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="sections" value="firmaAutorizacion" checked> Espacio para firmas
+      </label>
+    </div>
+    
+    <label for="report-title-input">Título del informe (opcional)</label>
+    <input id="report-title-input" type="text" placeholder="Informe de Análisis de Incidentes" maxlength="100">
+    
+    <label for="report-incident-filter">Filtrar por tipo de incidente (opcional)</label>
+    <select id="report-incident-filter">
+      <option value="">Todos los incidentes</option>
+      <option value="ROBO DE VEHICULO">Robo de Vehículo</option>
+      <option value="ROBO A CASA HABITACION">Robo de Casa</option>
+      <option value="ROBO A NEGOCIO">Robo de Negocio</option>
+      <option value="ROBO A TRANSEUNTE CON VIOLENCIA">Asalto</option>
+      <option value="HOMICIDIO">Homicidio</option>
+      <option value="FEMINICIDIO">Feminicidio</option>
+      <option value="DELITOS CONTRA LA SALUD">Droga</option>
+      <option value="FRAUDE">Fraude</option>
+      <option value="EXTORSION">Extorsión</option>
+      <option value="LLAMADA DE EXTORSION">Llamada de Extorsión</option>
+      <option value="VIOLENCIA FAMILIAR">Violencia Familiar</option>
+    </select>
+    
+    <p class="form-error" id="report-error" role="alert" hidden></p>
+    <p id="report-status" aria-live="polite" style="font-size: 0.9em; color: #666;"></p>
+    
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="cancel-report-dialog" type="button">Cancelar</button>
+      <button class="button button-primary" id="confirm-report-button" type="button">Generar PDF</button>
+    </div>
+  </form>
+</dialog>
+

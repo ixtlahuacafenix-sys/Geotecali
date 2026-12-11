@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: geotecali
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIRECTORY
+        value: /var/data
+      - key: GEOTECALI_USERNAME
+        sync: false
+      - key: GEOTECALI_PASSWORD
+        sync: false
+    disk:
+      name: geotecali-data
+      mountPath: /var/data
+      sizeGB: 1
