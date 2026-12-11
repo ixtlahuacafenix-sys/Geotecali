@@ -37,11 +37,6 @@ if ((process.env.RENDER === "true" || process.env.NODE_ENV === "production") && 
   console.error("GEOTECALI_USERNAME y GEOTECALI_PASSWORD son obligatorios en producción.");
   process.exit(1);
 }
-if (AUTH_ENABLED && AUTH_PASSWORD.length < 16) {
-  console.error("GEOTECALI_PASSWORD debe tener al menos 16 caracteres.");
-  process.exit(1);
-}
-
 const expectedUsernameHash = createHash("sha256").update(AUTH_USERNAME).digest();
 const expectedPasswordHash = createHash("sha256").update(AUTH_PASSWORD).digest();
 const PHOTO_TYPES = {
